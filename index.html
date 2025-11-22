@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Eco Store – Sustainable Brands Directory</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #eaf7ee;
+            color: #222;
+            transition: 0.5s;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        .navbar {
+            width: 100%;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar h2 {
+            color: #2e8b57;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #222;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2e8b57;
+        }
+
+        .nav-right {
+            display:flex;
+            gap:12px;
+            align-items:center;
+        }
+
+        .clock {
+            font-size:14px;
+            color:#2e8b57;
+            font-weight:500;
+        }
+
+        .login-link {
+            text-decoration:none;
+            color:#222;
+            font-weight:600;
+            padding:8px 12px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        .login-link:hover {
+            background: rgba(46,139,87,0.08);
+        }
+
+        /* DARK MODE BUTTON */
+        .toggle {
+            width: 55px;
+            height: 28px;
+            background: #aaa;
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle::before {
+            content: "";
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: 0.3s;
+        }
+
+        .toggle.active {
+            background: #00c06b;
+        }
+
+        .toggle.active::before {
+            transform: translateX(27px);
+        }
+
+        /* ---------------- HERO VIDEO SECTION ---------------- */
+        .hero {
+            height: 85vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .hero-text {
+            text-align: center;
+            color: white;
+            margin-top: 140px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            text-shadow: 0 3px 8px rgba(0,0,0,0.5);
+        }
+
+        /* ---------------- SEARCH AREA ---------------- */
+        .search-area {
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .search-area input {
+            width: 55%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            outline: none;
+            font-size: 16px;
+        }
+
+        /* ---------------- CATEGORY FILTERS ---------------- */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: #2e8b57;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #1f6a40;
+        }
+
+        /* ---------------- BRAND CARDS ---------------- */
+        .container {
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .card {
+            width: 280px;
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .category {
+            font-size: 14px;
+            color: #2e8b57;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: linear-gradient(90deg,#2e8b57,#44c487);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display:inline-block;
+            text-decoration:none;
+        }
+
+        /* ---------------- SDG SECTION ---------------- */
+        #sdg {
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: 20px auto;
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        #sdg h3 {
+            color: #2e8b57;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .sdg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .sdg-card {
+            padding: 12px;
+            border-radius: 10px;
+            background: #f4fff7;
+            text-align: left;
+        }
+
+        .sdg-card h4 {
+            margin-bottom: 8px;
+        }
+
+        /* ---------------- DARK MODE ---------------- */
+        body.dark {
+            background: #1c1f1d;
+            color: white;
+        }
+
+        body.dark .navbar {
+            background: rgba(34,34,34,0.85);
+        }
+
+        body.dark .card {
+            background: #2e2e2e;
+            box-shadow: 0 8px 20px rgba(255,255,255,0.06);
+        }
+
+        body.dark .category {
+            color: #a6ffce;
+        }
+
+        body.dark .btn {
+            background: linear-gradient(90deg,#00c06b,#009b52);
+        }
+
+        /* small screens */
+        @media (max-width: 600px) {
+            .search-area input { width: 90%; }
+            .hero-text h1 { font-size: 30px; margin-top: 80px; }
+            .hero { height: 60vh; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Eco Store</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#brands">Brands</a>
+            <a href="about.html">About</a>
+            <a href="#sdg">SDG Relevance</a>
+        </div>
+
+        <div class="nav-right">
+            <div id="topClock" class="clock">-- --:--:--</div>
+
+            <!-- loginLink: updated by JS -->
+            <a id="loginLink" class="login-link" href="login.html">Login</a>
+
+            <div class="toggle" id="themeToggle" onclick="toggleDarkMode()"></div>
+        </div>
+    </div>
+
+    <!-- HERO VIDEO SECTION -->
+    <section class="hero">
+        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/videos/287510_poster.jpg">
+            <!-- use a relative path — put your mp4 in assets/videos/ -->
+            <source src="C:\Users\huzai\OneDrive\Desktop\microproject\287510_small.mp4">
+            Your browser does not support the video tag — try updating the browser.
+        </video>
+
+        <div class="hero-text">
+            <h1>Discover Sustainable Brands</h1>
+            <p>Shop smart. Shop eco-friendly. Shop for the planet.</p>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <div class="search-area">
+        <input id="searchBox" type="text" placeholder="Search eco-friendly brands..." onkeyup="searchBrands()">
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <button class="filter-btn" onclick="filterCategory('all')">All</button>
+        <button class="filter-btn" onclick="filterCategory('Clothing')">Clothing</button>
+        <button class="filter-btn" onclick="filterCategory('Food')">Food</button>
+        <button class="filter-btn" onclick="filterCategory('Home')">Home</button>
+    </div>
+
+    <!-- BRANDS -->
+    <div class="container" id="brandContainer">
+        <div class="card" data-category="Clothing">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" alt="EcoWear">
+            <div class="brand-name">EcoWear</div>
+            <div class="category">Clothing</div>
+            <a class="btn" href="ecowear.html">Visit Store</a>
+        </div>
+
+        <div class="card" data-category="Food">
+            <img src="https://images.unsplash.com/photo-1467453678174-768ec283a940" alt="NatureBites">
+            <div class="brand-name">NatureBites</div>
+            <div class="category">Food</div>
+            <a class="btn" href="naturebites.html">Visit Store</a>
+        </div>
+
+        <div class="card" data-category="Home">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657" alt="EarthNest">
+            <div class="brand-name">EarthNest</div>
+            <div class="category">Home</div>
+            <a class="btn" href="earthnest.html">Visit Store</a>
+        </div>
+
+        <div class="card" data-category="Food">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="PureHydro">
+            <div class="brand-name">PureHydro</div>
+            <div class="category">Food</div>
+            <a class="btn" href="purehydro.html">Visit Store</a>
+        </div>
+
+        <div class="card" data-category="Home">
+            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca" alt="EcoPets">
+            <div class="brand-name">EcoPets</div>
+            <div class="category">Home</div>
+            <a class="btn" href="ecopets.html">Visit Store</a>
+        </div>
+    </div>
+
+    <!-- SDG RELEVANCE SECTION -->
+    <section id="sdg">
+        <h3>Sustainable Development Goals — How these brands contribute</h3>
+        <div class="sdg-grid">
+            <div class="sdg-card">
+                <h4>Goal 12 — Responsible Consumption & Production</h4>
+                <p>Brands that use recycled materials, low-waste packaging, or durable design reduce waste and resource use.</p>
+            </div>
+            <div class="sdg-card">
+                <h4>Goal 13 — Climate Action</h4>
+                <p>Low-carbon production methods, local sourcing, and energy-efficient manufacturing lower emissions.</p>
+            </div>
+            <div class="sdg-card">
+                <h4>Goal 6 — Clean Water & Sanitation</h4>
+                <p>Water-efficient processing and reduced chemical use protect freshwater resources.</p>
+            </div>
+            <div class="sdg-card">
+                <h4>Goal 15 — Life on Land</h4>
+                <p>Sustainable raw material sourcing and habitat-friendly practices help protect ecosystems.</p>
+            </div>
+            <div class="sdg-card">
+                <h4>Goal 3 — Good Health & Well-being</h4>
+                <p>Non-toxic materials and safer products promote user health.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* DARK MODE */
+        function toggleDarkMode() {
+            let body = document.body;
+            let toggle = document.getElementById("themeToggle");
+
+            body.classList.toggle("dark");
+            toggle.classList.toggle("active");
+        }
+
+        /* SEARCH */
+        function searchBrands() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let cards = document.getElementsByClassName("card");
+
+            for (let card of cards) {
+                let name = card.querySelector(".brand-name").innerText.toLowerCase();
+                card.style.display = name.includes(input) ? "block" : "none";
+            }
+        }
+
+        /* CATEGORY FILTER */
+        function filterCategory(category) {
+            let cards = document.getElementsByClassName("card");
+
+            for (let card of cards) {
+                card.style.display =
+                    category === "all" || card.dataset.category === category
+                        ? "block"
+                        : "none";
+            }
+        }
+
+        /* OPEN PRODUCT DETAIL (redirect to static product page) */
+        // kept for backward compatibility if scripts call it
+        function openStore(brandName) {
+            const map = {
+                'EcoWear': 'ecowear.html',
+                'NatureBites': 'naturebites.html',
+                'EarthNest': 'earthnest.html',
+                'PureHydro': 'purehydro.html',
+                'EcoPets': 'ecopets.html'
+            };
+            const dest = map[brandName] || 'index.html';
+            window.location.href = dest;
+        }
+
+        /* CLOCK + LOGIN STATE (localStorage) */
+        function startTopClock() {
+            const el = document.getElementById('topClock');
+            function upd() {
+                const n = new Date();
+                el.textContent = n.toLocaleDateString() + ' ' + n.toLocaleTimeString();
+            }
+            upd();
+            setInterval(upd, 1000);
+        }
+        startTopClock();
+
+        function getSession() {
+            try {
+                return JSON.parse(localStorage.getItem('eco_store_user') || 'null');
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function showLoginState() {
+            const sess = getSession();
+            const loginLink = document.getElementById('loginLink');
+            if (!loginLink) return;
+
+            // remove existing logout button if any (avoid duplicates)
+            const existingLogout = document.getElementById('logoutBtn');
+            if (existingLogout) existingLogout.remove();
+
+            if (sess && sess.user) {
+                loginLink.textContent = sess.user;
+                loginLink.href = 'profile.html';
+                loginLink.onclick = null;
+
+                // add logout button next to it
+                const logout = document.createElement('a');
+                logout.id = 'logoutBtn';
+                logout.className = 'login-link';
+                logout.href = '#';
+                logout.style.marginLeft = '8px';
+                logout.textContent = 'Logout';
+                logout.onclick = function (e) {
+                    e.preventDefault();
+                    doLogout();
+                };
+                loginLink.parentNode.appendChild(logout);
+            } else {
+                loginLink.textContent = 'Login';
+                loginLink.href = 'login.html';
+                loginLink.onclick = null;
+            }
+        }
+
+        function doLogout() {
+            try { localStorage.removeItem('eco_store_user'); } catch (e) {}
+            // reload to update UI
+            window.location.href = 'index.html';
+        }
+
+        // run on load
+        document.addEventListener('DOMContentLoaded', function () {
+            showLoginState();
+
+            // attempt to play video (handle autoplay promises)
+            const v = document.getElementById('heroVideo');
+            if (v) {
+                const p = v.play();
+                if (p && p.catch) p.catch(() => { /* autoplay blocked */ });
+            }
+        });
+    </script>
+
+</body>
+</html>

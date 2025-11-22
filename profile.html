@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Profile — Eco Store</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <style>body{font-family:'Poppins',sans-serif;margin:0;padding:24px;background:#f7fff7} .card{max-width:640px;margin:60px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}</style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="uname">Profile</h1>
+    <p id="meta"></p>
+    <p>This is a demo profile page (client-side). For production use server-side auth.</p>
+    <p><a href="index.html">Back to store</a> • <a href="#" id="logout">Logout</a></p>
+  </div>
+
+<script>
+  function getSession(){ try{ return JSON.parse(localStorage.getItem('eco_store_user')||'null'); }catch(e){return null} }
+  const s = getSession();
+  if(!s || !s.user){ alert('You must be logged in to view profile'); window.location='login.html'; }
+  document.getElementById('uname').textContent = s.user;
+  document.getElementById('meta').textContent = s.ts ? ('Logged in at: ' + new Date(s.ts).toLocaleString()) : '';
+  document.getElementById('logout').onclick = function(e){ e.preventDefault(); localStorage.removeItem('eco_store_user'); window.location='index.html'; }
+</script>
+</body>
+</html>

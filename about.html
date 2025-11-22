@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>About — Eco Store</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="About Eco Store — a curated directory of sustainable brands. Learn why we exist, who created this site, and how our research works." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --page-bg:#f3faf3;
+      --card:#ffffff;
+      --accent:#2e8b57;
+      --muted:#6b766f;
+      --shadow: 0 12px 36px rgba(16, 49, 33, 0.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--page-bg);color:#183028}
+    header{background:rgba(255,255,255,0.95);backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.04);position:sticky;top:0;z-index:10}
+    .nav{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+    .brand{color:var(--accent);font-weight:700;font-size:20px;text-decoration:none}
+    nav a{margin-left:18px;color:#1f2e25;text-decoration:none;font-weight:600}
+    main{max-width:1100px;margin:28px auto;padding:22px}
+    .hero{display:flex;gap:26px;align-items:center;background:var(--card);padding:28px;border-radius:12px;box-shadow:var(--shadow)}
+    .hero-left{flex:1}
+    .hero h1{margin:0 0 8px;color:var(--accent);font-size:30px}
+    .hero p.lead{margin:0;color:var(--muted);line-height:1.6}
+    .hero-cta{margin-top:14px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#44c487);color:#fff;text-decoration:none;font-weight:700}
+    .hero-right{width:320px}
+    .hero-right img{width:100%;height:auto;border-radius:8px;display:block}
+
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:22px;margin-top:20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .card h3{margin-top:0;color:#19492b}
+    .bullet{margin:10px 0 0;padding-left:18px}
+    .bullet li{margin-bottom:10px;line-height:1.5;color:#2b4639}
+
+    .creators{display:grid;gap:12px;margin-top:12px}
+    .creator{display:flex;gap:12px;align-items:center;background:#fbfffb;border-radius:8px;padding:10px;border:1px solid #eef7ee}
+    .avatar{width:56px;height:56px;border-radius:10px;background:#eaf7ee;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    .creator .meta{font-size:14px;color:#234235}
+    .creator .role{font-size:13px;color:var(--muted);margin-top:4px}
+
+    .contact{margin-top:14px;font-size:14px;color:#234235}
+    .contact a{color:var(--accent);text-decoration:none;font-weight:600}
+
+    footer{max-width:1100px;margin:30px auto;padding:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .hero{flex-direction:column}
+      .hero-right{width:100%}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav" role="navigation" aria-label="Main">
+      <a class="brand" href="index.html">Eco Store</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#brands">Brands</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="index.html#sdg">SDG</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="about-title">
+      <div class="hero-left">
+        <h1 id="about-title">About Eco Store</h1>
+        <p class="lead">
+          Eco Store is a curated directory and product showcase that helps conscious shoppers discover sustainable,
+          lower-impact alternatives across clothing, food, home and pet care. We present clear product-level information —
+          lifecycle benefits, certifications, and practical tips — so buyers can make informed choices that reduce waste
+          and greenhouse gas emissions.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn" href="index.html">Browse the store</a>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="Sustainable products display" />
+      </div>
+    </section>
+
+    <div class="grid" style="margin-top:22px">
+      <div>
+        <div class="card" aria-labelledby="how-title">
+          <h3 id="how-title">What we do — clear, evidence-first guidance</h3>
+          <p>
+            We research product claims and highlight verified certifications (e.g., organic, fair trade, compostable standards).
+            Our listings focus on measurable improvements — less waste, lower embodied carbon, and safer materials — not
+            marketing language. For each product we summarize why it is better, what certifications to look for, and practical
+            advice for use and end-of-life.
+          </p>
+
+          <h4 style="margin-top:14px;color:#196b3a">How this helps</h4>
+          <ul class="bullet">
+            <li><strong>Reduce waste:</strong> by choosing durable, reusable or compostable alternatives.</li>
+            <li><strong>Lower emissions:</strong> favouring recycled feedstocks and local supply chains reduces transport and production impacts.</li>
+            <li><strong>Protect health:</strong> recommending non-toxic materials and transparent ingredient lists.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:18px" aria-labelledby="trust-title">
+          <h3 id="trust-title">Our approach to trust</h3>
+          <p>
+            We prioritise claims backed by recognized standards and certifications. Where certification doesn't exist,
+            we explain the evidence and trade-offs in accessible language. We encourage brands to provide full product data,
+            testing reports and supply-chain transparency.
+          </p>
+
+          <h4 style="margin-top:12px;color:#196b3a">What we do not do</h4>
+          <ul class="bullet">
+            <li>We do not accept paid "green" badges without verification.</li>
+            <li>We do not present aspirational marketing claims as equivalent to verified standards.</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+           
+          <div class="contact" style="margin-top:12px">
+            <p>Want to contribute, suggest a product, or request verification? Email us at <a href="mailto:hello@ecostore.example">hello@ecostore.example</a></p>
+            <p style="font-size:13px;color:var(--muted)">If you are a brand and would like us to review your product, include test reports, certifications, and material disclosures.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px" aria-labelledby="sdg-title">
+          <h3 id="sdg-title">Aligned Sustainable Development Goals</h3>
+          <p style="margin:6px 0;color:var(--muted)">We highlight product contributions toward the UN SDGs to help buyers find high-impact items:</p>
+          <ul class="bullet">
+            <li><strong>SDG 12:</strong> Responsible consumption & production</li>
+            <li><strong>SDG 13:</strong> Climate action</li>
+            <li><strong>SDG 15:</strong> Life on land</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div style="margin-top:20px;text-align:center">
+      <a class="btn" href="index.html">Return to Store</a>
+    </div>
+  </main>
+
+  <footer>
+    <div style="padding:18px 0 50px;color:var(--muted)">© <strong>Eco Store</strong>. Content is for educational/demo purposes. Replace placeholders with your real credentials.</div>
+  </footer>
+
+</body>
+</html>
+
